@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Forensic Evidence System</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
+
+/* HERO */
+.hero {
+  padding: 80px 20px;
+  text-align: center;
+  background: linear-gradient(to right, #1e3a8a, #9333ea);
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+}
+
+/* SECTION */
+.section {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* ACCORDION */
+.accordion {
+  background: #1e293b;
+  margin-top: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 15px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.accordion:hover {
+  background: #334155;
+}
+
+.panel {
+  display: none;
+  background: #020617;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Blockchain-Based Forensic Evidence System</h1>
+  <p>Secure, tamper-proof evidence tracking using Ethereum & Smart Contracts</p>
+</div>
+
+<div class="section">
+
+  <div class="accordion">📌 Project Overview</div>
+  <div class="panel">
+    <p>
+      Distributed ledger system for secure forensic evidence storage using Ethereum blockchain.
+      Ensures tamper-proof, transparent and secure data management.
+    </p>
+  </div>
+
+  <div class="accordion">🔐 Security Features</div>
+  <div class="panel">
+    <ul>
+      <li>SHA-256 hashing for integrity</li>
+      <li>Digital signatures verification</li>
+      <li>Immutable blockchain records</li>
+    </ul>
+  </div>
+
+  <div class="accordion">⚙️ Technical Implementation</div>
+  <div class="panel">
+    <ul>
+      <li>Ethereum smart contracts (Solidity)</li>
+      <li>Decentralized storage system</li>
+      <li>Permission-based access control</li>
+    </ul>
+  </div>
+
+  <div class="accordion">📊 Performance Metrics</div>
+  <div class="panel">
+    <ul>
+      <li>100% audit trail compliance</li>
+      <li>50% faster processing time</li>
+      <li>Zero manual reconciliation errors</li>
+    </ul>
+  </div>
+
+  <button onclick="fetchData()">Get Live Data</button>
+  <p id="output"></p>
+
+</div>
+
+<script>
+// Accordion logic
+const acc = document.querySelectorAll(".accordion");
+
+acc.forEach(a => {
+  a.addEventListener("click", function () {
+    const panel = this.nextElementSibling;
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  });
+});
+
+// Fetch backend data
+function fetchData() {
+  fetch("http://localhost:5000/api/data")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("output").innerText = data.message;
+    });
+}
+</script>
+
+</body>
+</html>
